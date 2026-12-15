@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Евакуатор Черкаси ціни — тарифи від 1500 грн | 24/7</title>
+    <meta name="description" content="Ціни на евакуатор у Черкасах: легкові від 1500 грн, позашляховики від 1700 грн, траса від 40 грн/км. Калькулятор вартості. Ціна називається до виїзду.">
+    <link rel="canonical" href="https://www.kent-auto.com.ua/evakuator-cherkasy-ceny.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="Евакуатор Черкаси ціни — тарифи від 1500 грн | 24/7">
+    <meta property="og:description" content="Ціни на евакуатор у Черкасах: легкові від 1500 грн, позашляховики від 1700 грн, траса від 40 грн/км. Калькулятор вартості. Ціна називається до виїзду.">
+    <meta property="og:url" content="https://www.kent-auto.com.ua/evakuator-cherkasy-ceny.html">
+    <meta property="og:image" content="https://www.kent-auto.com.ua/img/evak.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <a href="index.html" class="brand">
+            <img src="img/evak.jpg" alt="Kent Auto — евакуатор Черкаси" class="brand-logo-img" width="140" height="38">
+            <span class="brand-name">Kent Auto — евакуатор 24/7</span>
+        </a>
+        <div class="top-actions">
+            <a href="tel:+380966113238" class="top-bar-phone">📞 <span class="phone-text">Подзвонити</span></a>
+            <details class="menu">
+                <summary aria-label="Меню сторінок"><span class="menu-icon">☰</span><span class="menu-text">Меню</span></summary>
+                <nav class="menu-list" aria-label="Сторінки сайту">
+                    <a href="index.html">🏠 Головна</a>
+                    <a href="evakuator-cherkasy-ceny.html" class="active" aria-current="page">💰 Ціни та тарифи</a>
+                    <a href="evakuator-cherkaska-oblast.html">📍 Евакуатор по області</a>
+                    <a href="evakuator-po-ukraini.html">🚛 Евакуатор по Україні</a>
+                    <a href="dopomoga-na-dorozi.html">🛠️ Допомога на дорозі</a>
+                </nav>
+            </details>
+        </div>
+    </div>
+</div>
+
+<header>
+    <h1>Евакуатор Черкаси: ціни та тарифи</h1>
+    <p>Вартість евакуації залежить від типу авто та відстані. Нижче основні тарифи й калькулятор, а точну ціну диспетчер назве по телефону до виїзду.</p>
+    <a href="tel:+380966113238" class="call-btn">📞 ВИКЛИКАТИ ЗАРАЗ</a>
+</header>
+
+<main>
+
+<section class="section">
+    <h2>Тарифи на евакуатор у Черкасах</h2>
+    <div class="price-card"><strong>Легкові авто по місту:</strong> від 1500 грн</div>
+    <div class="price-card"><strong>Позашляховики та мікроавтобуси по місту:</strong> від 1700 грн</div>
+    <div class="price-card"><strong>За містом:</strong> від 40 грн за км в один бік, тобто 80 грн/км з урахуванням повернення евакуатора</div>
+    <p>Оплата готівкою або безготівково.</p>
+</section>
+
+<section class="section">
+    <h2>Від чого залежить вартість</h2>
+    <ul>
+        <li><strong>Тип авто.</strong> Легкове авто коштує дешевше, ніж позашляховик чи мікроавтобус.</li>
+        <li><strong>Відстань.</strong> По місту діє базова ціна, за містом додається вартість за кожен кілометр.</li>
+        <li><strong>Складність завантаження.</strong> Заблоковані колеса, кермо чи розташування авто (кювет, бруд, сніг) можуть вплинути на ціну, диспетчер уточнить це під час дзвінка.</li>
+    </ul>
+    <h3>Приклад розрахунку</h3>
+    <p>Легкове авто, 30 км за містом: 1500 грн + 30 км × 80 грн = 3900 грн. Це орієнтовна сума від, остаточну ціну називає диспетчер після уточнення деталей.</p>
+</section>
+
+<section class="section" id="kalkulyator">
+    <h2>Калькулятор вартості евакуатора</h2>
+    <div class="price-card">
+        <label for="carType">Тип авто:</label><br><br>
+        <select id="carType">
+            <option value="1500">Легкове авто (база 1500 грн)</option>
+            <option value="1700">Позашляховик / мікроавтобус (база 1700 грн)</option>
+        </select>
+        <br><br>
+        <label for="kmInput">Кілометрів за містом (в один бік):</label><br><br>
+        <input type="number" id="kmInput" value="0" min="0" inputmode="numeric">
+        <br><br>
+        <button type="button" id="calcBtn" class="calc-btn">Розрахувати орієнтовно</button>
+        <p id="calcResult" aria-live="polite"></p>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Питання про ціни</h2>
+    <details>
+        <summary>Чи називаєте ви ціну до виїзду?</summary>
+        <p>Так. Диспетчер уточнює маршрут і тип авто та озвучує вартість до того, як евакуатор вирушить.</p>
+    </details>
+    <details>
+        <summary>Чи можна оплатити карткою?</summary>
+        <p>Так, ми приймаємо оплату готівкою або безготівково.</p>
+    </details>
+    <details>
+        <summary>Чи дешевше прикурити авто, ніж викликати евакуатор?</summary>
+        <p>Якщо проблема в акумуляторі або колесі, вирішити її на місці зазвичай дешевше. Докладніше на сторінці <a href="dopomoga-na-dorozi.html">допомога на дорозі</a>.</p>
+    </details>
+</section>
+
+<section class="section">
+    <h2>Дивіться також</h2>
+    <div class="price-card"><a href="index.html">Головна — евакуатор Черкаси</a></div>
+    <div class="price-card"><a href="evakuator-cherkaska-oblast.html">Евакуатор по області</a></div>
+    <div class="price-card"><a href="evakuator-po-ukraini.html">Евакуатор по Україні</a></div>
+    <div class="price-card"><a href="dopomoga-na-dorozi.html">Допомога на дорозі</a></div>
+</section>
+</main>
+
+<footer>
+    <p><strong>Kent Auto — ваш надійний помічник в дорозі</strong></p>
+    <p>Евакуатор 24/7: Черкаси, область та вся Україна</p>
+    <p>Працюємо цілодобово, без вихідних</p>
+    <p>Телефони диспетчера:
+        <a href="tel:+380966113238">+38 (096) 611-32-38</a>,
+        <a href="tel:+380738080038">+38 (073) 808-00-38</a>
+    </p>
+</footer>
+
+<a href="tel:+380966113238" class="sticky-call-btn">📞 Викликати евакуатор</a>
+<script src="script.js"></script>
+</body>
+</html>
