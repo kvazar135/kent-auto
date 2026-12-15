@@ -349,7 +349,7 @@ footer a {
         border-radius: 10px;
     }
     body {
-        padding-bottom: 72px;
+        padding-bottom: 136px;
     }
 }
 
@@ -529,5 +529,63 @@ header p.slogan {
     }
     .menu-list {
         min-width: 230px;
+    }
+}
+
+
+/* Закріплені кнопки Telegram і Viber */
+.sticky-messengers {
+    position: fixed;
+    right: 18px;
+    bottom: 84px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.sticky-tg,
+.sticky-viber {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 50px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.sticky-tg {
+    background-color: #24A1DE;
+}
+
+.sticky-viber {
+    background-color: #7360f2;
+}
+
+.sticky-tg:hover,
+.sticky-viber:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+@media (max-width: 600px) {
+    .sticky-messengers {
+        left: 12px;
+        right: 12px;
+        bottom: 74px;
+        flex-direction: row;
+        gap: 8px;
+    }
+    .sticky-tg,
+    .sticky-viber {
+        flex: 1;
+        text-align: center;
+        border-radius: 10px;
+        padding: 12px 8px;
     }
 }
