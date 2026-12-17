@@ -12,6 +12,10 @@ function calcPrice() {
     } else {
         result.textContent = 'Орієнтовна вартість: від ' + total + ' грн';
     }
+
+    // подія для GTM (введені значення не передаємо)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'calculator_use', page_path: location.pathname });
 }
 
 var calcBtn = document.getElementById('calcBtn');
@@ -33,3 +37,43 @@ if (menu) {
         }
     });
 }
+
+
+/* ===== Події для Google Tag Manager (конверсії) =====
+   phone_call_click, telegram_click, viber_click, social_click.
+   У GTM створіть тригер типу "Користувацька подія" з такою назвою. */
+window.dataLayer = window.dataLayer || [];
+
+function clickPlace(a) {
+    if (a.classList.contains('sticky-call-btn') || a.closest('.sticky-messengers')) { return 'sticky'; }
+    if (a.closest('.top-bar')) { return 'top_bar'; }
+    if (a.closest('header')) { return 'hero'; }
+    if (a.closest('footer')) { return 'footer'; }
+    return 'content';
+}
+
+document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) { return; }
+    var href = a.getAttribute('href') || '';
+    var name = '';
+
+    if (href.indexOf('tel:') === 0) {
+        name = 'phone_call_click';
+    } else if (href.indexOf('t.me/') !== -1) {
+        name = 'telegram_click';
+    } else if (href.indexOf('viber://') === 0) {
+        name = 'viber_click';
+    } else if (href.indexOf('facebook.com') !== -1 || href.indexOf('olx.ua') !== -1) {
+        name = 'social_click';
+    }
+
+    if (name) {
+        window.dataLayer.push({
+            event: name,
+            link_url: href,
+            click_place: clickPlace(a),
+            page_path: location.pathname
+        });
+    }
+});
