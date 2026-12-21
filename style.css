@@ -731,3 +731,13 @@ footer p {
     font-size: 14px;
     color: #475569;
 }
+
+/* ===== Підвал із трьох частин ===== */
+.footer-inner { grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
+.footer-col p { margin: 0 0 8px; }
+.footer-col .footer-title { color: #ffffff; font-size: 16px; font-weight: 700; }
+.footer-nav { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: flex-start; gap: 6px; }
+.footer-nav .footer-title { margin-bottom: 2px; }
+@media (max-width: 700px) {
+    .footer-inner { grid-template-columns: 1fr; }
+}
