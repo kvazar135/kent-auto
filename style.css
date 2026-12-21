@@ -741,3 +741,10 @@ footer p {
 @media (max-width: 700px) {
     .footer-inner { grid-template-columns: 1fr; }
 }
+
+
+/* Відгуки */
+.section > .review { max-width: 820px; margin: 0 auto 12px; }
+.review p { margin: 0 0 6px; }
+.review p:first-child { color: #f59e0b; }
+.review cite { font-size: 14px; color: #64748b; }
