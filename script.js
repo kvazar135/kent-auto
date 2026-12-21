@@ -64,7 +64,7 @@ document.addEventListener('click', function (e) {
         name = 'telegram_click';
     } else if (href.indexOf('viber://') === 0) {
         name = 'viber_click';
-    } else if (href.indexOf('facebook.com') !== -1 || href.indexOf('olx.ua') !== -1 || href.indexOf('youtube.com') !== -1 || href.indexOf('poputka.ua') !== -1) {
+    } else if (href.indexOf('facebook.com') !== -1 || href.indexOf('olx.ua') !== -1 || href.indexOf('youtube.com') !== -1 || href.indexOf('poputka.ua') !== -1 || href.indexOf('google.com/maps') !== -1) {
         name = 'social_click';
     }
 
