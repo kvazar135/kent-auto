@@ -344,9 +344,7 @@
 <tr><td>Легкові авто по місту</td><td>від 1500 грн</td></tr>
 <tr><td>Кросовери та електромобілі по місту</td><td>від 1700 грн</td></tr>
 <tr><td>Мікроавтобуси та вантажівки до 3,5 т</td><td>від 2000 грн</td></tr>
-<tr><td>Траса за містом</td><td>від 40 грн за км (рахуємо в обидві сторони: 80 грн за кожен км маршруту)</td></tr>
-<tr><td>Дістати з кювету</td><td>від 1000 грн</td></tr>
-<tr><td>Підкатний візок для заблокованих коліс</td><td>500 грн за кожне заблоковане колесо</td></tr>
+<tr><td>Траса за містом</td><td>від 40 грн за км (рахуємо в обидві сторони)</td></tr>
 </tbody>
 </table>
 </div>
@@ -380,7 +378,7 @@
     <div class="price-card">🚗 Евакуація легкових авто, кросоверів, мікроавтобусів та електромобілів (техніка вагою до 3,5 т)</div>
     <div class="price-card">💥 Евакуація після ДТП</div>
     <div class="price-card">🚧 Витягування авто з кювету, бруду чи снігу</div>
-    <div class="price-card">🔧 Перевезення авто із заблокованими колесами або кермом, також без буксирувального гака: використовуємо підкатний візок (500 грн за кожне заблоковане колесо)</div>
+    <div class="price-card">🔧 Перевезення авто із заблокованими колесами або кермом, також без буксирувального гака </div>
     <div class="price-card">🔋 Техдопомога на дорозі: «прикурити» авто, заміна колеса, підвіз пального</div>
     <div class="price-card">📦 Перевезення вантажів на платформі</div>
 
@@ -390,7 +388,7 @@
 
 <section class="section" id="roboty"> <!-- фото -->
     <h2>Наші роботи</h2>
-    <div class="gallery">
+    <div class="gallery" data-carousel="Фото наших робіт">
         <div class="gallery-item">
             <img src="img/evakuator-cherkasy-platforma-bile-avto.jpg" alt="Евакуатор-платформа в Черкасах із легковим авто" width="400" height="185" loading="lazy">
             <div class="gallery-caption">Евакуатор на платформі з легковим авто</div>
@@ -441,13 +439,16 @@
     <div class="price-card">🛡️ Безпека: сучасні кріплення та досвідчені водії</div>
     <div class="price-card">💬 Ціна називається до виїзду, без неприємних сюрпризів</div>
     <div class="price-card">🤝 Kent Auto — від евакуації до «прикурити» авто та заміни колеса: допомагаємо в дорозі</div>
+    </div>
 </section>
 
 <section class="section" id="vidguky"> <!-- відгуки -->
     <h2>Відгуки клієнтів</h2>
+    <div class="cards-track" data-carousel="Відгуки клієнтів">
     <blockquote class="price-card review"><p>★★★★★</p><p>Дуже вдячна за оперативну допомогу! Евакуатор приїхав швидко, завантажили авто акуратно та без зайвих проблем, ціну озвучили одразу. Рекомендую.</p><cite>— Руслана Дмитренко, відгук у Google</cite></blockquote>
     <blockquote class="price-card review"><p>★★★★★</p><p>Евакуатор приїхав швидко, водій ввічливий і акуратний. Авто довезли без жодних проблем. Сміливо рекомендую.</p><cite>— Владимир Бакай, відгук у Google</cite></blockquote>
     <blockquote class="price-card review"><p>★★★★★</p><p>На днях замовляв евакуатор з Городища на Черкаси, сервісом задоволений приїхали швидко, все зробили оперативно, ціна також приємно.</p><cite>— Вадим Шаповал, відгук у Google</cite></blockquote>
+    </div>
     <p><a href="https://www.google.com/maps/place/Kent+Auto/@49.431133,32.04923,12z/data=!3m1!4b1!4m6!3m5!1s0x2672641e4de560e7:0xb130e89fded92c84!8m2!3d49.431133!4d32.04923!16s%2Fg%2F11p7x4vl89" target="_blank" rel="noopener">Усі відгуки в Google</a></p>
 </section>
 
@@ -524,13 +525,7 @@
     </details>
 </section>
 
-<section class="section" id="detalnishe"> <!-- детальніше -->
-    <h2>Детальніше про наші послуги</h2>
-    <div class="price-card"><a href="evakuator-cherkasy-ceny.html">Ціни та тарифи</a></div>
-    <div class="price-card"><a href="evakuator-cherkaska-oblast.html">Евакуатор по області</a></div>
-    <div class="price-card"><a href="evakuator-po-ukraini.html">Евакуатор по Україні</a></div>
-    <div class="price-card"><a href="dopomoga-na-dorozi.html">Допомога на дорозі</a></div>
-</section>
+
 
 </main>
 
@@ -572,6 +567,39 @@
     <a href="viber://chat?number=%2B380966113238" class="sticky-viber">Viber</a>
 </div>
 <a href="tel:+380738080038" class="sticky-call-btn">📞 Викликати евакуатор</a> <!-- кнопка виклику -->
+<script> // каруселі з кнопками ліворуч і праворуч
+document.querySelectorAll('[data-carousel]').forEach(function (track) {
+    var box = document.createElement('div');
+    box.className = 'carousel';
+    track.parentNode.insertBefore(box, track);
+    box.appendChild(track);
+    track.classList.add('carousel-track');
+
+    function makeButton(dir, sign, text) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'carousel-btn ' + (dir < 0 ? 'prev' : 'next');
+        btn.textContent = sign;
+        btn.setAttribute('aria-label', text + ': ' + track.dataset.carousel);
+        btn.addEventListener('click', function () {
+            var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            var step = track.firstElementChild.offsetWidth + gap;
+            var max = track.scrollWidth - track.clientWidth;
+            if (dir > 0 && track.scrollLeft >= max - 5) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (dir < 0 && track.scrollLeft <= 5) {
+                track.scrollTo({ left: max, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: dir * step, behavior: 'smooth' });
+            }
+        });
+        box.appendChild(btn);
+    }
+
+    makeButton(-1, '‹', 'Назад');
+    makeButton(1, '›', 'Вперед');
+});
+</script>
 <script src="script.js"></script>
 </body>
 </html>

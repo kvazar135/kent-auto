@@ -748,3 +748,85 @@ footer p {
 .review p { margin: 0 0 6px; }
 .review p:first-child { color: #f59e0b; }
 .review cite { font-size: 14px; color: #64748b; }
+
+/* ===== Каруселі з кнопками збоку ===== */
+.section > .carousel {
+    position: relative;
+    max-width: 924px;
+    margin: 0 auto;
+    padding: 0 52px;
+}
+
+.carousel .carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none; /* ховаємо повзунок */
+}
+
+.carousel .carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel .carousel-track > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.carousel .gallery > * {
+    flex-basis: calc((100% - 32px) / 3);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    padding: 0 0 4px;
+    border: none;
+    border-radius: 50%;
+    background-color: #0d6efd;
+    color: #ffffff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+}
+
+.carousel-btn:hover {
+    background-color: #0b5ed7;
+}
+
+.carousel-btn.prev {
+    left: 0;
+}
+
+.carousel-btn.next {
+    right: 0;
+}
+
+@media (max-width: 700px) {
+    .carousel .gallery > * {
+        flex-basis: calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .section > .carousel {
+        margin: 0 -12px;
+        padding: 0 40px;
+    }
+    .carousel .gallery > * {
+        flex-basis: 100%;
+    }
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 24px;
+    }
+}
